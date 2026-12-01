@@ -106,7 +106,8 @@ function openy_demo_nlanding_pef_pages() {
   $query->fields('m', ['id']);
   $id = $query->execute()->fetchField();
 
-  $parent_menu_link = MenuLinkContent::load($id);
+  // fetchField() returns FALSE when no such menu link exists.
+  $parent_menu_link = $id ? MenuLinkContent::load($id) : NULL;
 
   $schedules_pages_to_create = [];
   if ($parent_menu_link) {
